@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>MooTalk</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:
+    radial-gradient(circle at top,#3b3b3b,#111);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:'Nunito',sans-serif;
+}
+
+/* PHONE */
+
+.phone{
+    width:390px;
+    height:844px;
+    background:#FFFCEF;
+    border-radius:45px;
+    overflow:hidden;
+    position:relative;
+    border:10px solid #111;
+    box-shadow:
+    0 30px 80px rgba(0,0,0,.45);
+}
+
+/* BACKGROUND */
+
+.bg{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+}
+
+/* COW SPOTS */
+
+.spot{
+    position:absolute;
+    background:#111;
+    opacity:.07;
+    border-radius:54% 46% 63% 37%;
+}
+
+.s1{
+    width:240px;
+    height:150px;
+    top:-40px;
+    left:-50px;
+    transform:rotate(25deg);
+}
+
+.s2{
+    width:140px;
+    height:180px;
+    top:120px;
+    right:-60px;
+    transform:rotate(-20deg);
+}
+
+.s3{
+    width:180px;
+    height:120px;
+    bottom:140px;
+    left:-60px;
+}
+
+.s4{
+    width:130px;
+    height:130px;
+    bottom:60px;
+    right:-30px;
+}
+
+/* FLOATING EMOJIS */
+
+.float{
+    position:absolute;
+    font-size:26px;
+    animation:float 5s infinite ease-in-out;
+    opacity:.25;
+}
+
+.f1{ top:90px; left:35px; }
+.f2{ top:200px; right:40px; animation-delay:1s; }
+.f3{ bottom:200px; left:50px; animation-delay:2s; }
+.f4{ bottom:320px; right:60px; animation-delay:3s; }
+
+@keyframes float{
+    0%,100%{ transform:translateY(0px) rotate(0deg);}
+    50%{ transform:translateY(-15px) rotate(8deg);}
+}
+
+/* SCREEN */
+
+.screen{
+    position:absolute;
+    inset:0;
+    padding:24px;
+    display:none;
+    flex-direction:column;
+    z-index:2;
+}
+
+.screen.active{
+    display:flex;
+    animation:appear .35s ease;
+}
+
+@keyframes appear{
+    from{
+        transform:translateY(20px);
+        opacity:0;
+    }
+    to{
+        transform:translateY(0);
+        opacity:1;
+    }
+}
+
+/* SPLASH */
+
+.logoWrap{
+    margin-top:90px;
+    text-align:center;
+}
+
+.cow{
+    font-size:110px;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-12px);
+    }
+}
+
+.logo{
+    font-size:58px;
+    font-family:'Fredoka';
+    color:#111;
+    margin-top:10px;
+}
+
+.logo span{
+    color:#3D8B37;
+}
+
+.tag{
+    margin-top:10px;
+    color:#666;
+    font-weight:800;
+}
+
+/* LOGIN CARD */
+
+.card{
+    margin-top:auto;
+    background:white;
+    border:5px solid #111;
+    border-radius:35px;
+    padding:24px;
+    box-shadow:
+    0 12px 0 #111;
+}
+
+.card h2{
+    font-size:34px;
+    font-family:'Fredoka';
+    margin-bottom:8px;
+}
+
+.card p{
+    color:#666;
+    margin-bottom:20px;
+    font-weight:700;
+}
+
+.input{
+    background:#FFF7DB;
+    border:4px solid #111;
+    border-radius:22px;
+    padding:16px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:16px;
+}
+
+.input input{
+    width:100%;
+    border:none;
+    background:none;
+    outline:none;
+    font-size:16px;
+    font-family:'Nunito';
+    font-weight:700;
+}
+
+.input .material-icons-round{
+    color:#3D8B37;
+}
+
+.btn{
+    width:100%;
+    border:none;
+    background:#3D8B37;
+    color:white;
+    padding:18px;
+    border-radius:24px;
+    font-size:22px;
+    font-family:'Fredoka';
+    cursor:pointer;
+    border:4px solid #111;
+    box-shadow:0 8px 0 #111;
+    transition:.15s;
+}
+
+.btn:active{
+    transform:translateY(6px);
+    box-shadow:0 2px 0 #111;
+}
+
+/* TOP */
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:10px;
+}
+
+.title{
+    font-size:38px;
+    font-family:'Fredoka';
+}
+
+.avatar{
+    width:60px;
+    height:60px;
+    background:#FFD93D;
+    border-radius:22px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:34px;
+    border:4px solid #111;
+    box-shadow:0 6px 0 #111;
+}
+
+/* SEARCH */
+
+.search{
+    margin-top:22px;
+    background:white;
+    border:4px solid #111;
+    border-radius:24px;
+    padding:15px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    box-shadow:0 8px 0 rgba(0,0,0,.08);
+}
+
+.search input{
+    border:none;
+    outline:none;
+    width:100%;
+    background:none;
+    font-size:15px;
+    font-weight:700;
+}
+
+/* CHAT LIST */
+
+.chatList{
+    margin-top:22px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.chat{
+    background:white;
+    border:4px solid #111;
+    border-radius:30px;
+    padding:16px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    cursor:pointer;
+    transition:.18s;
+    box-shadow:0 10px 0 rgba(0,0,0,.08);
+}
+
+.chat:hover{
+    transform:scale(1.02) rotate(1deg);
+}
+
+.chat:nth-child(2){
+    transform:rotate(-1deg);
+}
+
+.chat:nth-child(3){
+    transform:rotate(1deg);
+}
+
+.chatImg{
+    width:62px;
+    height:62px;
+    border-radius:22px;
+    background:#FFF0B6;
+    border:4px solid #111;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:34px;
+}
+
+.chatInfo{
+    flex:1;
+}
+
+.chatName{
+    font-weight:900;
+    font-size:18px;
+}
+
+.chatMsg{
+    color:#666;
+    margin-top:4px;
+    font-weight:700;
+}
+
+.badge{
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background:#3D8B37;
+    color:white;
+    border:3px solid #111;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:900;
+}
+
+/* NAV */
+
+.nav{
+    position:absolute;
+    left:18px;
+    right:18px;
+    bottom:18px;
+    height:86px;
+    background:white;
+    border:5px solid #111;
+    border-radius:34px;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    box-shadow:0 12px 0 #111;
+}
+
+.navItem{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    font-size:11px;
+    font-weight:900;
+    color:#777;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.navItem.active{
+    color:#3D8B37;
+    transform:translateY(-8px) scale(1.1);
+}
+
+.navItem .material-icons-round{
+    font-size:28px;
+}
+
+/* CHAT SCREEN */
+
+.chatHeader{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-top:8px;
+}
+
+.back{
+    width:50px;
+    height:50px;
+    background:white;
+    border-radius:18px;
+    border:4px solid #111;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    box-shadow:0 6px 0 #111;
+}
+
+.msgArea{
+    flex:1;
+    margin-top:26px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.msg{
+    max-width:76%;
+    padding:16px 18px;
+    border-radius:28px;
+    border:4px solid #111;
+    font-weight:800;
+    line-height:1.4;
+    animation:msg .25s ease;
+}
+
+@keyframes msg{
+    from{
+        transform:scale(.7);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.received{
+    background:white;
+    align-self:flex-start;
+}
+
+.sent{
+    background:#3D8B37;
+    color:white;
+    align-self:flex-end;
+}
+
+.typing{
+    width:90px;
+    height:54px;
+    background:white;
+    border-radius:26px;
+    border:4px solid #111;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:6px;
+}
+
+.dot{
+    width:8px;
+    height:8px;
+    background:#3D8B37;
+    border-radius:50%;
+    animation:typing 1s infinite;
+}
+
+.dot:nth-child(2){
+    animation-delay:.2s;
+}
+
+.dot:nth-child(3){
+    animation-delay:.4s;
+}
+
+@keyframes typing{
+    0%,80%,100%{
+        transform:translateY(0);
+    }
+    40%{
+        transform:translateY(-7px);
+    }
+}
+
+.bottomInput{
+    display:flex;
+    gap:12px;
+    margin-bottom:100px;
+}
+
+.bottomInput input{
+    flex:1;
+    border:none;
+    outline:none;
+    border-radius:24px;
+    border:4px solid #111;
+    padding:18px;
+    font-size:15px;
+    font-weight:700;
+}
+
+.send{
+    width:64px;
+    background:#FFD93D;
+    border-radius:24px;
+    border:4px solid #111;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 6px 0 #111;
+    cursor:pointer;
+}
+
+/* GRASS */
+
+.grass{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:140px;
+    background:
+    linear-gradient(to top,#2F8F36,#58C35F);
+    clip-path:polygon(
+    0 100%,
+    0 35%,
+    5% 50%,
+    10% 20%,
+    15% 55%,
+    20% 15%,
+    25% 40%,
+    30% 18%,
+    35% 52%,
+    40% 10%,
+    45% 40%,
+    50% 20%,
+    55% 50%,
+    60% 15%,
+    65% 45%,
+    70% 18%,
+    75% 58%,
+    80% 20%,
+    85% 42%,
+    90% 16%,
+    95% 45%,
+    100% 35%,
+    100% 100%
+    );
+}
+
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+<div class="bg">
+
+    <div class="spot s1"></div>
+    <div class="spot s2"></div>
+    <div class="spot s3"></div>
+    <div class="spot s4"></div>
+
+    <div class="float f1">🥛</div>
+    <div class="float f2">🐄</div>
+    <div class="float f3">🌾</div>
+    <div class="float f4">💚</div>
+
+    <div class="grass"></div>
+
+</div>
+
+<!-- LOGIN -->
+
+<div class="screen active" id="loginScreen">
+
+    <div class="logoWrap">
+
+        <div class="cow">🐄</div>
+
+        <div class="logo">
+            Moo<span>Talk</span>
+        </div>
+
+        <div class="tag">
+            where the herd hangs out 🌾
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Let's Moo 👋</h2>
+
+        <p>
+            Enter the pasture and chat with your herd.
+        </p>
+
+        <div class="input">
+            <span class="material-icons-round">mail</span>
+            <input placeholder="moo@mail.com">
+        </div>
+
+        <div class="input">
+            <span class="material-icons-round">lock</span>
+            <input placeholder="••••••••">
+        </div>
+
+        <button class="btn" onclick="showScreen('homeScreen')">
+            Enter The Barn 🥛
+        </button>
+
+    </div>
+
+</div>
+
+<!-- HOME -->
+
+<div class="screen" id="homeScreen">
+
+    <div class="top">
+
+        <div class="title">
+            Pasture 🌾
+        </div>
+
+        <div class="avatar">
+            🐮
+        </div>
+
+    </div>
+
+    <div class="search">
+
+        <span class="material-icons-round">
+            search
+        </span>
+
+        <input placeholder="Search your herd...">
+
+    </div>
+
+    <div class="chatList">
+
+        <div class="chat" onclick="showScreen('chatScreen')">
+
+            <div class="chatImg">
+                🐄
+            </div>
+
+            <div class="chatInfo">
+
+                <div class="chatName">
+                    Daisy Moo
+                </div>
+
+                <div class="chatMsg">
+                    did u eat grass today 🌱
+                </div>
+
+            </div>
+
+            <div class="badge">
+                2
+            </div>
+
+        </div>
+
+        <div class="chat">
+
+            <div class="chatImg">
+                🥛
+            </div>
+
+            <div class="chatInfo">
+
+                <div class="chatName">
+                    Milk Gang
+                </div>
+
+                <div class="chatMsg">
+                    MOOOOOOOOOOO 🐄
+                </div>
+
+            </div>
+
+            <div class="badge">
+                8
+            </div>
+
+        </div>
+
+        <div class="chat">
+
+            <div class="chatImg">
+                🌾
+            </div>
+
+            <div class="chatInfo">
+
+                <div class="chatName">
+                    Farmer Joe
+                </div>
+
+                <div class="chatMsg">
+                    party at the barn tonight
+                </div>
+
+            </div>
+
+            <div class="badge">
+                1
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="nav">
+
+        <div class="navItem active">
+
+            <span class="material-icons-round">
+                chat
+            </span>
+
+            Pasture
+
+        </div>
+
+        <div class="navItem">
+
+            <span class="material-icons-round">
+                groups
+            </span>
+
+            Herd
+
+        </div>
+
+        <div class="navItem">
+
+            <span class="material-icons-round">
+                photo_camera
+            </span>
+
+            Moos
+
+        </div>
+
+        <div class="navItem">
+
+            <span class="material-icons-round">
+                cottage
+            </span>
+
+            Barn
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CHAT -->
+
+<div class="screen" id="chatScreen">
+
+    <div class="chatHeader">
+
+        <div class="back" onclick="showScreen('homeScreen')">
+
+            <span class="material-icons-round">
+                arrow_back
+            </span>
+
+        </div>
+
+        <div class="chatImg">
+            🐄
+        </div>
+
+        <div>
+
+            <div class="chatName">
+                Daisy Moo
+            </div>
+
+            <div class="chatMsg">
+                online • chewing grass 🌱
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="msgArea">
+
+        <div class="msg received">
+            GOOD MORNING MOOOO 🐄
+        </div>
+
+        <div class="msg sent">
+            MOOOOOOOO 🌾
+        </div>
+
+        <div class="msg received">
+            wanna go touch grass later?
+        </div>
+
+        <div class="msg sent">
+            only if milk gang joins 🥛
+        </div>
+
+        <div class="typing">
+
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+
+        </div>
+
+    </div>
+
+    <div class="bottomInput">
+
+        <input placeholder="Send a moo...">
+
+        <div class="send">
+
+            <span class="material-icons-round">
+                send
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+function showScreen(id){
+
+    document.querySelectorAll('.screen')
+    .forEach(screen=>{
+        screen.classList.remove('active');
+    });
+
+    document
+    .getElementById(id)
+    .classList.add('active');
+
+}
+
+</script>
+
+</body>
+</html>

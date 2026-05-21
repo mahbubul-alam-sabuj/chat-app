@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "656162457610",
+    "project_id": "moo-talk-ae1e6",
+    "storage_bucket": "moo-talk-ae1e6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:656162457610:android:fe943ffb52b0ed46e437f3",
+        "android_client_info": {
+          "package_name": "com.example.moo_talk"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC7a8EgEV4iqiPbrfbn2QQorPijA6j_UJY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

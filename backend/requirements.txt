@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+sqlalchemy[asyncio]
+asyncpg
+pydantic
+pydantic-settings
+PyJWT
+passlib[bcrypt]
+python-dotenv
+redis>=4.6.0
+firebase-admin
+cryptography==41.0.3

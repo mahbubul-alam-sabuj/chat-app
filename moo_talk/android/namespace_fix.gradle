@@ -1,0 +1,10 @@
+// AGP 8+ requires namespace on every Android library module. Some older
+// plugins (e.g. isar_flutter_libs 3.1.0) omit it; use the Gradle group / manifest package.
+subprojects { subproject ->
+    subproject.plugins.withId("com.android.library") {
+        def android = subproject.extensions.getByName("android")
+        if (android.namespace == null) {
+            android.namespace = subproject.group.toString()
+        }
+    }
+}
